@@ -1,0 +1,22 @@
+name: Yahoo spike
+on:
+  workflow_dispatch:
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: pip freeze
+      - name: Download from Yahoo
+        run: |
+          python -c "
+          from volfc.data import load_yahoo
+          for ticker in ('^GSPC', '^IXIC'):
+              print(ticker)
+              print(load_yahoo({'x': ticker}, refresh=True)['x'].tail(3))
+          "
