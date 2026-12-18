@@ -1,0 +1,4 @@
+volfc @ git+https://github.com/SachaBarnave-Gaffney/vol-forecasting@7fd3783642ab9c938bc53c1f6c6b000d952b6dd5
+exchange_calendars>=4.13
+pytest>=8
+ruff>=0.6
